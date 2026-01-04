@@ -17,7 +17,7 @@ export default function ExplainerSection() {
           </div>
           <div className="text-right">
             <h3 className="text-2xl font-bold text-white tracking-tight">
-              درسنامه تخصصی <span className="text-slate-500 font-light">|</span> از نظریه تا حمله
+                <span className="text-slate-500 font-light">|</span> از نظریه تا حمله
             </h3>
             <p className="text-slate-400 mt-2 font-light">تحلیل آکادمیک و معرفی ابزارهای تشخیص</p>
           </div>
