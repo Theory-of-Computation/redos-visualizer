@@ -76,7 +76,12 @@ export default function App() {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    window.scrollTo({ top: 0, left: 0 });
+    const scrollTop = () => window.scrollTo({ top: 0, left: 0 });
+    scrollTop();
+    // Extra nudges to beat late scroll restoration/layout shifts.
+    requestAnimationFrame(scrollTop);
+    window.setTimeout(scrollTop, 0);
+    window.setTimeout(scrollTop, 50);
   }, []);
 
   const handleSimulate = (regex) => {
