@@ -63,51 +63,60 @@ src/
 └── tailwind.config.js
 ```
 
-### Where things live
+## Key Features
 
-- **Regex analysis + helpers:** `src/utils/regexEngine.js`
-- **All SVG icons:** `src/components/Icons.jsx`
-- **Main assembly + typewriter title:** `src/App.jsx`
-- **Global styles + Tailwind directives:** `src/index.css`
+### 1.  Interactive Backtracking Simulator ("Panic Lab")
+Watch the Regular Expression engine fail in real-time!
+- Visualizes the **NFA (Non-Deterministic Finite Automaton)** pathfinding.
+- Displays the **State Counter** to demonstrate exponential complexity ($O(2^n)$).
+- Shows the grouping attempts and backtracking steps live.
 
----
+### 2.  Hall of Fame
+A collection of infamous ReDoS incidents in history:
+- **Cloudflare (2019):** Global outage caused by `.*(?:.*=.*)`.
+- **Stack Overflow (2016):** Service downtime due to whitespace backtracking.
+- Includes the **Killer Input** and a technical breakdown for each case.
 
-## Notes
-
-### RTL / LTR
-
-- The app is RTL overall (`index.html` sets `dir="rtl"`).
-- Code-like content is forced to LTR using `dir="ltr"` on regex blocks and counters.
-- Simulator controls are wrapped in `dir="ltr"` so Prev/Next feel correct.
-
-### Typewriter Title
-
-The main title “ReDoS Visualizer” is typed in two phases:
-1) “ReDoS”
-2) “Visualizer”
-
-A blinking cursor is provided by `.cursor-blink` in `src/index.css`.
-
-### Regex Engine Disclaimer
-
-The `checkVulnerability()` function uses **heuristics** (AST walk + a couple of regex patterns) to flag likely catastrophic backtracking.
-It will produce false positives/negatives and is intended for learning/visualization.
+### 3.  Vulnerability Scanner
+A heuristic-based static analyzer that checks your regex for:
+- Nested Quantifiers e.g., `(a+)+`
+- Overlapping Disjunctions e.g., `(a|a)+`
+- Unsafe Dot-Star usages.
 
 ---
 
-## Cleaning Up Legacy Files
+##  Scientific Documentation
 
-If you previously had a single-file prototype (e.g. `finale.html`), it is not needed for the Vite build.
-You can delete it once you’re happy with the Vite version.
+This project includes a comprehensive academic paper analyzing the mathematical complexity of ReDoS attacks.
+
+- **Title:** Time Complexity Analysis and Finite Automata Behavior in ReDoS Attacks
+- **Format:** LaTeX / PDF
+- **Location:** `docs/article.pdf` (or root directory)
+
+The paper covers:
+- Theoretical differences between DFA and NFA.
+- Mathematical proof of $O(2^n)$ complexity in backtracking engines.
+- Graph diagrams of state explosions.
 
 ---
 
-## Git
+## How It Works (The Theory)
 
-A `.gitignore` is included to ignore `node_modules`, `dist`, and `.env*` files.
+Standard regex engines (like those in JavaScript, Python, and Java) use a **Depth-First Search (DFS)** algorithm. When they encounter ambiguity (like `(a+)+`), they try every possible permutation of the input.
 
----
+For a string of length $n$, the number of paths can grow to $2^n$.
+- **Input:** 20 characters $\approx$ 1 million steps (milliseconds).
+- **Input:** 50 characters $\approx$ $10^{15}$ steps (**Thousands of years!**).
 
-## License
+This project visualizes that exact moment when the server freezes.
 
-Add a license if you plan to publish this.
+
+
+## Credits & Acknowledgments
+
+Developed for the **Theory of Formal Languages and Automata** course.
+
+- **Student:** Mahsa Haghnevis
+- **Professor:** Dr. Tabasi
+- **University:** Ferdowsi University of Mashhad (FUM) - Fall 2025
+
